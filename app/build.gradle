@@ -1,0 +1,1 @@
+apply plugin: 'com.android.application'\nandroid {\n  compileSdkVersion 33\n  defaultConfig {\n    applicationId 'com.godsend.dsp'\n    minSdkVersion 21\n    targetSdkVersion 33\n    versionCode 1\n    versionName '1.0'\n  }\n  buildTypes {\n    release {\n      minifyEnabled false\n    }\n  }\n}

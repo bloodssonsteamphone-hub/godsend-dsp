@@ -1,0 +1,30 @@
+name: Android Build + Release
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up JDK
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+    - name: Install Android SDK
+      uses: android-actions/setup-android@v3
+      with:
+        api-level: 33
+        target: android-33
+        components: build-tools;33.0.2
+    - name: Build APK
+      run: |
+        cd app
+        ./gradlew assembleRelease
+    - name: Upload release APK
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: v1.0
+        name: Godsend DSP v1.0
+        files: app/build/outputs/apk/release/*.apk
